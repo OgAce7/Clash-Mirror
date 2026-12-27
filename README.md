@@ -68,7 +68,11 @@ Share of each class's frames predicted correctly (logistic regression):
 
 Wink is the weakest class: it is recognised less than a third of the time.
 
-## Limitations
+## Screenshots
+
+| Laugh | Thumbs up | Wow |
+|---|---|---|
+| ![thinking](results/thinking.png) | ![Thumbs up](results/thumbs_up.png) | ![Wave](results/wave.png) |
 
 ## Limitations
 
