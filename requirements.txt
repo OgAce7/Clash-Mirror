@@ -1,0 +1,10 @@
+# Python 3.10+ (install checked on 3.14)
+# mediapipe depends on opencv-contrib-python; do not also install opencv-python
+opencv-contrib-python
+mediapipe
+numpy
+scikit-learn
+joblib
+PyYAML
+pygame-ce
+pillow

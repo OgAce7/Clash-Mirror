@@ -1,0 +1,13 @@
+# One entry per class. image and sound are optional files.
+# cooldown: seconds before the same emote's sound may play again.
+emotes:
+  - {label: ashamed,   image: assets/ashamed.gif,   sound: assets/ashamed.wav,   cooldown: 2.0}
+  - {label: laugh,     image: assets/laugh.gif,     sound: assets/laugh.wav,     cooldown: 2.0}
+  - {label: cry,       image: assets/cry.gif,       sound: assets/cry.wav,       cooldown: 2.0}
+  - {label: angry,     image: assets/angry.gif,     sound: assets/angry.wav,     cooldown: 2.0}
+  - {label: yawn,      image: assets/yawn.gif,      sound: assets/yawn.wav,      cooldown: 2.0}
+  - {label: thumbs_up, image: assets/thumbs_up.gif, sound: assets/thumbs_up.wav, cooldown: 2.0}
+  - {label: wow,       image: assets/wow.gif,       sound: assets/wow.wav,       cooldown: 2.0}
+  - {label: wink,      image: assets/wink.gif,      sound: assets/wink.wav,      cooldown: 2.0}
+  - {label: thinking,  image: assets/thinking.gif,  sound: assets/thinking.wav,  cooldown: 2.0}
+  - {label: wave,      image: assets/wave.gif,      sound: assets/wave.wav,      cooldown: 2.0}
