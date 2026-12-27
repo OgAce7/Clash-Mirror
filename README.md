@@ -1,4 +1,4 @@
-# clash-mirror
+# Clash Mirror
 
 Shows an emote and plays a sound that matches your face or hand gesture, live
 from a webcam.
