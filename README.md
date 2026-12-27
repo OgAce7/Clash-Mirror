@@ -70,7 +70,7 @@ Wink is the weakest class: it is recognised less than a third of the time.
 
 ## Screenshots
 
-| Laugh | Thumbs up | Wow |
+| Thinking | Thumbs up | Wave |
 |---|---|---|
 | ![thinking](results/thinking.png) | ![Thumbs up](results/thumbs_up.png) | ![Wave](results/wave.png) |
 
