@@ -16,7 +16,7 @@ pip install -r requirements.txt
 ```
 
 The first run downloads the two MediaPipe model files into `models/`, so it
-needs internet. Optionally put `<label>.png` and `<label>.wav` in `assets/`.
+needs internet. Put images/gifs and the audio files in `<label>.png`/`<label>.gif` and `<label>.wav` format in `assets/`.
 
 ```
 python collect.py                  # one key per class records a burst
@@ -40,24 +40,50 @@ Record at least two bursts of every class (4-5 is better). `q` or Esc quits.
 
 ## Results
 
-**Not measured yet.** No real webcam data has been recorded, so there is no
-macro-F1, confusion matrix, FPS or latency to report. The automated tests use
-synthetic data and say nothing about accuracy.
+## Results
 
-After running `train.py`, paste its output here and note the number of people
-and bursts, and whether it was leave-one-person-out or `--within-person`.
+Measured with `python train.py --within-person`: one person, holding out whole
+bursts, 2118 test frames. This is not leave-one-person-out and likely
+overstates live accuracy.
+
+| Model | Macro-F1 |
+|---|---|
+| Logistic regression (saved) | 0.668 |
+| Small MLP (did not converge in 500 iterations) | 0.647 |
+
+Share of each class's frames predicted correctly (logistic regression):
+
+| Class | Correct | Most often mistaken for |
+|---|---|---|
+| laugh | 84% | thumbs_up |
+| thumbs_up | 84% | wave |
+| wow | 81% | wink |
+| angry | 77% | yawn |
+| yawn | 72% | angry |
+| ashamed | 69% | cry |
+| thinking | 63% | cry |
+| wave | 60% | thumbs_up |
+| cry | 59% | ashamed |
+| wink | 27% | angry |
+
+Wink is the weakest class: it is recognised less than a third of the time.
 
 ## Limitations
 
-- Not yet run with a real camera or the real MediaPipe models.
-- Training on one person will probably not carry over to other people.
-- `--within-person` holds out bursts, not people, so it likely overstates
-  accuracy. Without it, one person gets a model but no score.
-- Possible confusions: laugh, yawn and wow; acted cry and angry.
-- One face is used, and lighting, camera angle and occlusion may affect results.
-- The latency shown excludes camera and screen delay and smoothing lag.
-- No landmark debug overlay yet.
-- Only load classifier files you trained yourself: joblib files can run code.
+## Limitations
+
+- Trained and evaluated on one person only. Accuracy on other people has not
+  been measured.
+- The evaluation holds out bursts, not people, so live accuracy is likely lower.
+- Wink is unreliable (27% correct) and is often mistaken for angry, among
+  other classes.
+- Other common mix-ups: cry with ashamed, thinking with cry, and wave with
+  thumbs_up.
+- Changes in lighting, camera angle or distance may reduce accuracy.
+- Only one face is used.
+- Smoothing and the minimum display time reduce flicker but delay changes.
+- Model files downloaded on first run need an internet connection.
+- No landmark debug overlay.
 
 ## Tests
 
